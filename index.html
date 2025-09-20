@@ -1,0 +1,26 @@
+---
+layout: main
+---
+
+<div class="card-grid">
+  {% assign categories = "linux,programming,tbd,tbd,tbd,tbd,tbd,tbd,tbd" | split: "," %}
+  {% for cat in categories %}
+    {% assign cat_clean = cat | strip | downcase %}
+    <div class="card">
+      <a href="{{ site.baseurl }}/{{ cat_clean }}/">
+        <div class="card-image {{ cat_clean }}"></div>
+      </a>
+
+      <div class="card-body">
+        <h2 class="card-title">
+          <a href="{{ site.baseurl }}/{{ cat_clean }}/">{{ cat_clean | capitalize }}</a>
+        </h2>
+        <p class="card-excerpt">
+          {{ site.categories[cat_clean].size | default: 0 }} post{% if site.categories[cat_clean].size != 1 %}s{% endif %} in this category
+        </p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% include pagination.html %}

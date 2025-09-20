@@ -1,0 +1,57 @@
+title: "Rusty Linux Labs"
+description: "Hands-on Linux mastery through labs and challenges"
+baseurl: "" # keep empty for GitHub Pages at rustylinuxlabs.github.io
+url: "https://rustylinuxlabs.github.io"
+
+markdown: kramdown
+theme: null
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-paginate
+
+# Pagination (Flexible Jekyll uses this)
+paginate: 5
+paginate_path: "/page:num/"
+
+# Defaults for posts
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Rusty Linux Labs"
+
+# Author info (move these to root level, not nested)
+author: "Rusty Linux Labs"
+author-img: "rustychickenstudio_large_logo.png"
+about-author: "Teaching Linux through real labs, CTF-style challenges, and community-driven mastery."
+email: "rustychickenstudios@gmail.com"
+
+# Social links
+social:
+  github: "https://github.com/RustyChickenStudios"
+  discord: "https://discord.gg/YOUR_INVITE"
+  rss: "/feed.xml"
+
+# Flexible Jekyll theme options
+menu:
+  - title: "Home"
+    url: /
+  - title: "About"
+    url: /about/
+  - title: "Tags"
+    url: /tags/
+  - title: "Archive"
+    url: /archive/
+
+# Sidebar settings
+sidebar: on
+sidebar-about-description: "Hands-on Linux mastery through labs and challenges."
+sidebar-avatar: /assets/img/avatar.png # replace with your logo later
+
+# Build settings
+permalink: /:categories/:title/
+timezone: "America/Los_Angeles"

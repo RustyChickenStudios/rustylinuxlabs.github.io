@@ -1,0 +1,104 @@
+---
+layout: main
+---
+
+<div class="article-layout">
+  <!-- Sidebar for TOC -->
+  <aside class="toc">
+    <h3>On this page</h3>
+    <ul id="toc"></ul>
+  </aside>
+
+  <!-- Main article -->
+  <article class="article">
+    <header class="article-header">
+      <h1 class="article-title">{{ page.title }}</h1>
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%b %d, %Y" }}
+        </time>
+        <span> · </span>
+        {% capture words %}{{ content | number_of_words }}{% endcapture %}
+        {% unless words contains "-" %}
+          {{ words | plus: 250 | divided_by: 250 | append: " min read" }}
+        {% endunless %}
+      </div>
+    </header>
+
+    {% if page.img %}
+      <div class="article-cover">
+        <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.img }}" alt="{{ page.title }}">
+      </div>
+    {% endif %}
+
+    <div class="article-body">
+      {{ content }}
+    </div>
+  </article>
+</div>
+
+<!-- TOC Auto-generator -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const toc = document.getElementById("toc");
+  if (!toc) return;
+
+  const headers = document.querySelectorAll("article h1, article h2, article h3");
+
+  let currentH1 = null;
+  let currentH2 = null;
+
+  headers.forEach(h => {
+    const id = h.textContent.replace(/\s+/g, "-").toLowerCase();
+    h.setAttribute("id", id);
+
+    if (h.tagName === "H1") {
+      const li = document.createElement("li");
+      li.classList.add("toc-parent");
+      li.innerHTML = `<a href="#${id}">${h.textContent}</a>`;
+
+      const subList = document.createElement("ul");
+      subList.classList.add("toc-sublist");
+      subList.style.display = "none";
+
+      li.appendChild(subList);
+      toc.appendChild(li);
+      currentH1 = subList;
+      currentH2 = null;
+
+    } else if (h.tagName === "H2" && currentH1) {
+      const subLi = document.createElement("li");
+      subLi.classList.add("toc-sub");
+      subLi.innerHTML = `<a href="#${id}">${h.textContent}</a>`;
+
+      const subSubList = document.createElement("ul");
+      subSubList.classList.add("toc-sublist");
+      subSubList.style.display = "none";
+
+      subLi.appendChild(subSubList);
+      currentH1.appendChild(subLi);
+      currentH2 = subSubList;
+
+    } else if (h.tagName === "H3" && currentH2) {
+      const subSubLi = document.createElement("li");
+      subSubLi.innerHTML = `<a href="#${id}">${h.textContent}</a>`;
+      currentH2.appendChild(subSubLi);
+    }
+  });
+
+  // Add toggles only where there are children
+  toc.querySelectorAll("li").forEach(li => {
+    const subList = li.querySelector("ul");
+    if (subList && subList.children.length > 0) {
+      const toggle = document.createElement("span");
+      toggle.textContent = "+";
+      toggle.classList.add("toggle");
+      toggle.addEventListener("click", () => {
+        subList.style.display = subList.style.display === "none" ? "block" : "none";
+      });
+      li.insertBefore(toggle, li.firstChild.nextSibling);
+    }
+  });
+});
+</script>
+
